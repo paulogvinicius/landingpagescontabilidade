@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@800&display=swap');
+
+:root {
+    --bg-light: #ffffff;
+    --bg-vsl: #f9f9f9;
+    --text-dark: #111111;
+    --text-muted: #444444;
+    --accent-red: #e60000; /* Cor clássica de atenção/venda */
+    --accent-green: #25d366; /* Verde WhatsApp/Sucesso */
+    --border-vsl: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 900px; /* Mais estreito para facilitar a leitura */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Headline VSL (Impacto Máximo) --- */
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    text-align: center;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+}
+
+/* Destaque em vermelho na headline */
+h1 span {
+    color: var(--accent-red);
+}
+
+/* --- Subheadline --- */
+.hero p {
+    font-size: 1.2rem;
+    color: #ffffff;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+}
+
+/* --- Seção de Vídeo/Hero --- */
+.hero {
+    padding: 60px 0;
+     background-image: linear-gradient(
+        rgba(7, 7, 7, 0.932), 
+        rgba(8, 8, 8, 0.945)
+    ), url('images/banner.png');
+    border-bottom: 1px solid var(--border-vsl);
+}
+
+.hero img {
+    max-width: 200px; /* Ajuste conforme o tamanho da sua logo */
+    height: auto;
+    filter: brightness(0) invert(1); /* Garante que a logo fique branca se for escura */
+    opacity: 0.9;
+}
+
+/* --- O Botão de Venda (Impossível de ignorar) --- */
+.cta-button {
+    display: block;
+    background-color: var(--accent-green);
+    color: #fff;
+    padding: 22px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    border-bottom: 4px solid rgba(0,0,0,0.2); /* Profundidade */
+    margin: 20px auto;
+}
+
+.cta-button:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* --- Cards de Benefícios (Limpos) --- */
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 0;
+    border: 1px solid var(--border-vsl);
+    text-align: center;
+    transition: none; /* Estilo VSL não foca em efeitos de hover */
+}
+
+.card h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+/* --- Portfolio/Provas Sociais --- */
+
+
+.portfolio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 0;
+}
+
+/* O Grid de itens */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin: 60px 0;
+    width: 100%;
+}
+
+/* A "Janela" de visualização reduzida */
+.portfolio-item {
+    width: 100%;
+    height: 200px; /* Sua nova altura fixa */
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    position: relative;
+    cursor: pointer;
+}
+
+/* Configuração da Imagem */
+.portfolio-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 5s ease-in-out; /* 5 segundos para um scroll suave e elegante */
+    filter: grayscale(20%);
+    transform: translateY(0); /* Começa no topo */
+}
+
+/* O efeito de Scroll ao passar o mouse */
+.portfolio-item:hover img {
+    /* 
+       O cálculo: move 100% da imagem para cima, 
+       mas "devolve" os 200px da moldura para ela não sumir da tela.
+    */
+    transform: translateY(calc(-100% + 200px)); 
+    filter: grayscale(0%);
+}
+
+/* Centralização do botão abaixo do portfolio */
+.portfolio .cta-button {
+    margin-top: 20px;
+}
+
+/* Centralização Global de CTAs */
+.features, .portfolio, .testimonials {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o conteúdo horizontalmente */
+    text-align: center;
+}
+
+
+/* Ajuste para o botão não colar no grid acima dele */
+.features .cta-button {
+    margin-top: 50px;
+}
+
+/* Estilização Geral da Seção */
+.testimonials {
+    background-color: #000;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.testimonials h2 {
+    color: #ffffff;
+    padding-bottom: 50px;
+}
+
+.testimonials-slider {
+    width: 100%;
+    padding: 40px 0;
+    position: relative;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    opacity: 0.4; /* Deixa os do lado mais escuros */
+}
+
+.swiper-slide-active {
+    opacity: 1; /* Destaque total no print central */
+    transform: scale(1.1);
+}
+
+.swiper-slide img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+
+/* --- Seção de Fechamento (Urgência) --- */
+.captar {
+    background-color: #fff;
+    padding: 80px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+
+.captar h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.captar p {
+    padding-bottom: 50px;
+}
+
+.cta-button-special {
+    background-color: var(--accent-red);
+    color: #fff;
+    padding: 25px 50px;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 0 0 0 rgba(230, 0, 0, 0.4);
+    animation: pulse 2s infinite; /* Atenção constante */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #f1f1f1;
+    color: #666;
+    border-top: 1px solid var(--border-vsl);
+}
+
+footer img {
+    max-width: 200px; /* Ajuste conforme o tamanho da sua logo */
+    height: auto;
+}
+
+footer p a {
+    color: #444;
+    text-decoration: underline;
+}
+
+/* --- RESPONSIVO VSL CLEAN --- */
+
+@media (max-width: 768px) {
+    /* Ajustes de Tipografia */
+    h1 {
+        font-size: 2.2rem !important; /* Reduz para não quebrar muitas linhas */
+        padding: 0 10px;
+        line-height: 1.1;
+    }
+
+    .hero p {
+        font-size: 1rem !important;
+        padding: 0 15px;
+        margin-bottom: 30px;
+    }
+
+    /* Ajuste do Container */
+    .container {
+        padding: 0 20px;
+    }
+
+    /* Seção Hero/Vídeo */
+    .hero {
+        padding: 40px 0;
+        background-attachment: scroll; /* Melhora performance mobile */
+    }
+
+    /* Botões (Full Width no Mobile) */
+    .cta-button, .cta-button-special {
+        width: 100%;
+        max-width: 340px; /* Largura confortável */
+        padding: 18px 20px;
+        font-size: 1.1rem;
+        margin: 10px auto;
+        display: block;
+    }
+
+    .cta-button-special {
+        font-size: 1.2rem;
+        padding: 22px 20px;
+    }
+
+    /* Grid de Portfólio e Cards */
+    .portfolio-grid, 
+    .cards-grid {
+        grid-template-columns: 1fr !important; /* Uma coluna apenas */
+        gap: 20px;
+        margin: 40px 0;
+    }
+
+    /* Janelas de Portfólio no Mobile */
+    .portfolio-item {
+        height: 180px; /* Levemente menor no mobile */
+    }
+
+    /* Efeito de Scroll no Toque (Mobile) */
+    .portfolio-item:active img {
+        transform: translateY(calc(-100% + 180px));
+    }
+
+    /* Depoimentos / Swiper */
+    
+    .testimonials .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 15px; /* Respiro nas laterais da tela */
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Garante que tudo dentro do container alinhe ao centro */
+    }
+
+    /* 2. Forçar o Título a Centralizar e não quebrar layout */
+    .testimonials h2 {
+        font-size: 1.4rem;
+        text-align: center;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    /* 3. Corrigir o Slider que está vazando */
+    .testimonials-slider {
+        width: 100% !important; /* Ocupa a largura total do container pai */
+        max-width: 100vw !important; /* Não pode passar da largura da janela */
+        margin: 20px 0;
+        overflow: hidden; /* Garante que nada saia dele */
+        position: relative;
+        left: 0;
+    }
+
+    /* 4. Garantir que o Slide e a Imagem centralizem */
+    .swiper-slide {
+        display: flex;
+        justify-content: center; /* Centraliza a imagem horizontalmente dentro do slide */
+        align-items: center;
+        width: 100% !important; /* Ocupa a largura do slider (definida no JS como slidesPerView: 1) */
+        transform: scale(1) !important; /* Remove escalas agressivas que podem quebrar alinhamento */
+        opacity: 1 !important; /* Garante visibilidade no teste */
+    }
+
+    .swiper-slide img {
+        /* Controla o tamanho da imagem para não encostar nas bordas */
+        width: auto;
+        max-width: 85%; /* Define o tamanho final da imagem na tela */
+        height: auto;
+        display: block;
+        margin: 0 auto; /* Margem automática nas laterais da imagem */
+    }
+
+    /* 5. Esconder setas (opcional, recomendado para mobile) */
+    .swiper-button-next, 
+    .swiper-button-prev {
+        display: none !important; 
+    }
+
+    /* Seção Captar (Fechamento) */
+    .captar {
+        padding: 60px 0;
+    }
+
+    .captar h2 {
+        font-size: 1.8rem;
+    }
+
+    .captar p {
+        font-size: 1rem;
+        padding: 0 15px 30px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    footer .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+}
+
+/* Ajuste para telas muito pequenas (iPhone SE / Fold) */
+@media (max-width: 380px) {
+    h1 {
+        font-size: 1.8rem !important;
+    }
+
+    .cta-button, .cta-button-special {
+        font-size: 1rem;
+    }
+}
